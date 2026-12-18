@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Amazon to EveryDollar</title>
+    <link rel="stylesheet" href="popup.css?v=8" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon32.png" alt="" width="22" height="22" />
+      <h1>Amazon to EveryDollar</h1>
+      <span class="spacer"></span>
+      <div class="theme-switch" role="group" aria-label="Appearance theme">
+        <button class="theme-btn active" data-theme="system" type="button" title="Match system theme" aria-label="System theme" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="13" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+        </button>
+        <button class="theme-btn" data-theme="light" type="button" title="Light theme" aria-label="Light theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+          </svg>
+        </button>
+        <button class="theme-btn" data-theme="dark" type="button" title="Dark theme" aria-label="Dark theme" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+        </button>
+      </div>
+      <button id="openFull" class="icon-btn" title="Open in a full tab" aria-label="Open in a full tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+        </svg>
+      </button>
+    </header>
+
+    <section class="hero">
+      <button id="mainBtn" class="primary">Find Amazon charges</button>
+      <div id="mainStatus" class="hidden">
+        <div class="progress-outer"><div id="progressBar" class="progress-inner"></div></div>
+        <div id="mainMessage" class="status-msg"></div>
+      </div>
+      <div id="mainHint" class="hint">
+        Finds new unlabeled Amazon charges and matches them to Amazon orders. Nothing changes until you click Apply.
+      </div>
+    </section>
+
+    <section id="reviewSection" class="hidden">
+      <div class="section-head">
+        <span class="section-title">Review <span id="reviewCountTag" class="pill"></span></span>
+        <span class="spacer"></span>
+        <button id="selectAll" class="link-btn">All</button>
+        <button id="selectNone" class="link-btn">None</button>
+      </div>
+      <div id="reviewSummary" class="hint"></div>
+      <div id="reviewList"></div>
+      <div id="reviewEmpty" class="hint hidden"></div>
+      <div id="otherResults" class="hint"></div>
+      <div class="apply-bar">
+        <button id="applyBtn" class="primary">Apply</button>
+        <div id="applyHint" class="hint">
+          Saves a CSV backup first · ~2s per charge · refreshes EveryDollar in the background.
+        </div>
+      </div>
+      <div id="applyStatus" class="hidden"></div>
+    </section>
+
+    <section id="revertSection" class="hidden">
+      <button id="revertBtn" class="secondary">Revert last batch</button>
+      <div id="revertStatus" class="hint"></div>
+    </section>
+
+    <details id="advanced">
+      <summary>Advanced</summary>
+      <label class="adv-row">
+        Load Amazon history back to
+        <input id="amazonSince" type="date" />
+      </label>
+      <div class="row">
+        <button id="downloadPreview" disabled>Preview JSON</button>
+        <button id="downloadBackup">Download backup CSV</button>
+        <button id="copyLog">Copy log</button>
+      </div>
+      <pre id="autoLog" class="hidden"></pre>
+    </details>
+
+    <script src="matcher.js"></script>
+    <script src="popup.js?v=6"></script>
+  </body>
+</html>

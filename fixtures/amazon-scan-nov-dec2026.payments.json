@@ -1,0 +1,609 @@
+{
+  "capturedAt": "2026-12-16T20:00:00.000Z",
+  "detail": null,
+  "diag": {
+    "wrapperDrops": 360
+  },
+  "errors": [],
+  "href": "https://www.amazon.com/cpe/yourpayments/transactions",
+  "minDate": "2026-11-17",
+  "orderIds": [
+    "111-9000001-9000001",
+    "112-9000002-9000002",
+    "111-9000003-9000003",
+    "111-9000004-9000004",
+    "113-9000005-9000005",
+    "111-9000006-9000006",
+    "113-9000007-9000007",
+    "113-9000008-9000008",
+    "113-9000009-9000009",
+    "111-9000010-9000010",
+    "111-9000011-9000011",
+    "111-9000012-9000012",
+    "D01-9000013-9000013",
+    "111-9000014-9000014",
+    "113-9000015-9000015",
+    "111-9000016-9000016",
+    "111-9000017-9000017",
+    "114-9000018-9000018",
+    "111-9000019-9000019",
+    "112-9000020-9000020",
+    "113-9000021-9000021",
+    "111-9000022-9000022",
+    "111-9000023-9000023",
+    "112-9000024-9000024",
+    "112-9000025-9000025",
+    "113-9000026-9000026",
+    "111-9000027-9000027",
+    "114-9000028-9000028",
+    "D01-9000029-9000029",
+    "D01-9000030-9000030",
+    "111-9000031-9000031",
+    "113-9000032-9000032",
+    "111-9000033-9000033",
+    "113-9000034-9000034",
+    "111-9000035-9000035",
+    "111-9000036-9000036",
+    "D01-9000037-9000037",
+    "111-9000038-9000038",
+    "111-9000039-9000039",
+    "111-9000040-9000040",
+    "111-9000041-9000041",
+    "111-9000042-9000042",
+    "113-9000043-9000043",
+    "111-9000044-9000044",
+    "111-9000045-9000045",
+    "111-9000046-9000046",
+    "114-9000047-9000047",
+    "111-9000048-9000048"
+  ],
+  "orders": [],
+  "pageType": "payments-transactions",
+  "paymentsRows": [
+    {
+      "date": "Dec 16, 2026",
+      "money": [
+        "-$26.00"
+      ],
+      "orderId": "111-9000001-9000001",
+      "status": "charged",
+      "text": "Dec 16, 2026·AMZN Mktp US Store Card Order #111-9000001-9000001 -$26.00 Charged"
+    },
+    {
+      "date": "Dec 16, 2026",
+      "money": [
+        "-$54.30"
+      ],
+      "orderId": "112-9000002-9000002",
+      "status": "charged",
+      "text": "Dec 16, 2026·AMZN Mktp US Visa ••••0000 Order #112-9000002-9000002 -$54.30 Charged"
+    },
+    {
+      "date": "Dec 14, 2026",
+      "money": [
+        "-$64.92"
+      ],
+      "orderId": "111-9000003-9000003",
+      "status": "charged",
+      "text": "Dec 14, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000003-9000003 -$64.92 Charged"
+    },
+    {
+      "date": "Dec 14, 2026",
+      "money": [
+        "-$38.94"
+      ],
+      "orderId": "111-9000004-9000004",
+      "status": "charged",
+      "text": "Dec 14, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000004-9000004 -$38.94 Charged"
+    },
+    {
+      "date": "Dec 13, 2026",
+      "money": [
+        "-$36.66"
+      ],
+      "orderId": "113-9000005-9000005",
+      "status": "charged",
+      "text": "Dec 13, 2026·Amazon.com Visa ••••0000 Order #113-9000005-9000005 -$36.66 Charged"
+    },
+    {
+      "date": "Dec 13, 2026",
+      "money": [
+        "-$175.24"
+      ],
+      "orderId": "111-9000003-9000003",
+      "status": "charged",
+      "text": "Dec 13, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000003-9000003 -$175.24 Charged"
+    },
+    {
+      "date": "Dec 13, 2026",
+      "money": [
+        "-$89.48"
+      ],
+      "orderId": "111-9000006-9000006",
+      "status": "charged",
+      "text": "Dec 13, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000006-9000006 -$89.48 Charged"
+    },
+    {
+      "date": "Dec 13, 2026",
+      "money": [
+        "-$41.12"
+      ],
+      "orderId": "111-9000003-9000003",
+      "status": "charged",
+      "text": "Dec 13, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000003-9000003 -$41.12 Charged"
+    },
+    {
+      "date": "Dec 13, 2026",
+      "money": [
+        "-$73.56"
+      ],
+      "orderId": "113-9000007-9000007",
+      "status": "charged",
+      "text": "Dec 13, 2026·AMZN Mktp US Visa ••••0000 Order #113-9000007-9000007 -$73.56 Charged"
+    },
+    {
+      "date": "Dec 13, 2026",
+      "money": [
+        "-$67.94"
+      ],
+      "orderId": "111-9000006-9000006",
+      "status": "charged",
+      "text": "Dec 13, 2026·AMZN Mktp US Store Card Order #111-9000006-9000006 -$67.94 Charged"
+    },
+    {
+      "date": "Dec 10, 2026",
+      "money": [
+        "-$86.50"
+      ],
+      "orderId": "113-9000008-9000008",
+      "status": "charged",
+      "text": "Dec 10, 2026·Amazon.com Visa ••••0000 Order #113-9000008-9000008 -$86.50 Charged"
+    },
+    {
+      "date": "Dec 09, 2026",
+      "money": [
+        "+$41.10"
+      ],
+      "orderId": "113-9000009-9000009",
+      "status": "refunded",
+      "text": "Dec 09, 2026·AMZN Mktp US Visa ••••0000 Order #113-9000009-9000009 +$41.10 Refunded"
+    },
+    {
+      "date": "Dec 09, 2026",
+      "money": [
+        "+$41.10"
+      ],
+      "orderId": "113-9000009-9000009",
+      "status": "refunded",
+      "text": "Dec 09, 2026·AMZN Mktp US Visa ••••0000 Order #113-9000009-9000009 +$41.10 Refunded"
+    },
+    {
+      "date": "Dec 09, 2026",
+      "money": [
+        "+$41.10"
+      ],
+      "orderId": "113-9000009-9000009",
+      "status": "refunded",
+      "text": "Dec 09, 2026·AMZN Mktp US Visa ••••0000 Order #113-9000009-9000009 +$41.10 Refunded"
+    },
+    {
+      "date": "Dec 09, 2026",
+      "money": [
+        "+$41.10"
+      ],
+      "orderId": "113-9000009-9000009",
+      "status": "refunded",
+      "text": "Dec 09, 2026·AMZN Mktp US Visa ••••0000 Order #113-9000009-9000009 +$41.10 Refunded"
+    },
+    {
+      "date": "Dec 09, 2026",
+      "money": [
+        "-$36.78"
+      ],
+      "orderId": "111-9000010-9000010",
+      "status": "charged",
+      "text": "Dec 09, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000010-9000010 -$36.78 Charged"
+    },
+    {
+      "date": "Dec 09, 2026",
+      "money": [
+        "-$28.44"
+      ],
+      "orderId": "111-9000011-9000011",
+      "status": "charged",
+      "text": "Dec 09, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000011-9000011 -$28.44 Charged"
+    },
+    {
+      "date": "Dec 08, 2026",
+      "money": [
+        "-$30.00"
+      ],
+      "orderId": "111-9000011-9000011",
+      "status": "charged",
+      "text": "Dec 08, 2026·AMZN Mktp US Store Card Order #111-9000011-9000011 -$30.00 Charged"
+    },
+    {
+      "date": "Dec 08, 2026",
+      "money": [
+        "-$19.46"
+      ],
+      "orderId": "111-9000012-9000012",
+      "status": "charged",
+      "text": "Dec 08, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000012-9000012 -$19.46 Charged"
+    },
+    {
+      "date": "Dec 08, 2026",
+      "money": [
+        "-$300.94"
+      ],
+      "orderId": "D01-9000013-9000013",
+      "status": "charged",
+      "text": "Dec 08, 2026·D01-9000013-9000013 Visa ••••0000 Order #D01-9000013-9000013 -$300.94 Charged"
+    },
+    {
+      "date": "Dec 05, 2026",
+      "money": [
+        "-$686.06"
+      ],
+      "orderId": "111-9000014-9000014",
+      "status": "charged",
+      "text": "Dec 05, 2026·Amazon.com Visa ••••0000 Order #111-9000014-9000014 -$686.06 Charged"
+    },
+    {
+      "date": "Dec 05, 2026",
+      "money": [
+        "-$40.10"
+      ],
+      "orderId": "113-9000015-9000015",
+      "status": "charged",
+      "text": "Dec 05, 2026·Amazon.com Visa ••••0000 Order #113-9000015-9000015 -$40.10 Charged"
+    },
+    {
+      "date": "Dec 05, 2026",
+      "money": [
+        "-$60.60"
+      ],
+      "orderId": "111-9000016-9000016",
+      "status": "charged",
+      "text": "Dec 05, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000016-9000016 -$60.60 Charged"
+    },
+    {
+      "date": "Dec 04, 2026",
+      "money": [
+        "-$3.26"
+      ],
+      "orderId": "111-9000017-9000017",
+      "status": "charged",
+      "text": "Dec 04, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000017-9000017 -$3.26 Charged"
+    },
+    {
+      "date": "Dec 03, 2026",
+      "money": [
+        "-$164.40"
+      ],
+      "orderId": "113-9000009-9000009",
+      "status": "charged",
+      "text": "Dec 03, 2026·AMZN Mktp US Visa ••••0000 Order #113-9000009-9000009 -$164.40 Charged"
+    },
+    {
+      "date": "Dec 03, 2026",
+      "money": [
+        "-$28.78"
+      ],
+      "orderId": "114-9000018-9000018",
+      "status": "charged",
+      "text": "Dec 03, 2026·Amazon.com Visa ••••0000 Order #114-9000018-9000018 -$28.78 Charged"
+    },
+    {
+      "date": "Dec 03, 2026",
+      "money": [
+        "-$109.80"
+      ],
+      "orderId": "111-9000019-9000019",
+      "status": "charged",
+      "text": "Dec 03, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000019-9000019 -$109.80 Charged"
+    },
+    {
+      "date": "Dec 03, 2026",
+      "money": [
+        "-$55.54"
+      ],
+      "orderId": "112-9000020-9000020",
+      "status": "charged",
+      "text": "Dec 03, 2026·Amazon.com Visa ••••0000 Order #112-9000020-9000020 -$55.54 Charged"
+    },
+    {
+      "date": "Dec 03, 2026",
+      "money": [
+        "-$28.04"
+      ],
+      "orderId": "113-9000021-9000021",
+      "status": "charged",
+      "text": "Dec 03, 2026·AMZN Mktp US Visa ••••0000 Order #113-9000021-9000021 -$28.04 Charged"
+    },
+    {
+      "date": "Dec 03, 2026",
+      "money": [
+        "-$55.02"
+      ],
+      "orderId": "111-9000022-9000022",
+      "status": "charged",
+      "text": "Dec 03, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000022-9000022 -$55.02 Charged"
+    },
+    {
+      "date": "Dec 03, 2026",
+      "money": [
+        "-$151.98"
+      ],
+      "orderId": "111-9000023-9000023",
+      "status": "charged",
+      "text": "Dec 03, 2026·Amazon.com Visa ••••0000 Order #111-9000023-9000023 -$151.98 Charged"
+    },
+    {
+      "date": "Dec 02, 2026",
+      "money": [
+        "-$36.62"
+      ],
+      "orderId": "112-9000024-9000024",
+      "status": "charged",
+      "text": "Dec 02, 2026·AMZN Mktp US Visa ••••0000 Order #112-9000024-9000024 -$36.62 Charged"
+    },
+    {
+      "date": "Dec 02, 2026",
+      "money": [
+        "-$57.78"
+      ],
+      "orderId": "112-9000025-9000025",
+      "status": "charged",
+      "text": "Dec 02, 2026·AMZN Mktp US Visa ••••0000 Order #112-9000025-9000025 -$57.78 Charged"
+    },
+    {
+      "date": "Dec 02, 2026",
+      "money": [
+        "-$61.18"
+      ],
+      "orderId": "113-9000026-9000026",
+      "status": "charged",
+      "text": "Dec 02, 2026·Amazon.com Visa ••••0000 Order #113-9000026-9000026 -$61.18 Charged"
+    },
+    {
+      "date": "Dec 02, 2026",
+      "money": [
+        "-$38.62"
+      ],
+      "orderId": "111-9000027-9000027",
+      "status": "charged",
+      "text": "Dec 02, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000027-9000027 -$38.62 Charged"
+    },
+    {
+      "date": "Dec 02, 2026",
+      "money": [
+        "-$32.26"
+      ],
+      "orderId": "114-9000028-9000028",
+      "status": "charged",
+      "text": "Dec 02, 2026·Amazon.com Visa ••••0000 Order #114-9000028-9000028 -$32.26 Charged"
+    },
+    {
+      "date": "Dec 01, 2026",
+      "money": [
+        "-$30.28"
+      ],
+      "orderId": "D01-9000029-9000029",
+      "status": "charged",
+      "text": "Dec 01, 2026·D01-9000029-9000029 Visa ••••0000 Order #D01-9000029-9000029 -$30.28 Charged"
+    },
+    {
+      "date": "Nov 30, 2026",
+      "money": [
+        "-$60.68"
+      ],
+      "orderId": "111-9000017-9000017",
+      "status": "charged",
+      "text": "Nov 30, 2026·AMZN Mktp US Store Card Order #111-9000017-9000017 -$60.68 Charged"
+    },
+    {
+      "date": "Nov 29, 2026",
+      "money": [
+        "-$10.80"
+      ],
+      "orderId": "D01-9000030-9000030",
+      "status": "charged",
+      "text": "Nov 29, 2026·Ad free for PrimeVideo Visa ••••0000 Order #D01-9000030-9000030 -$10.80 Charged"
+    },
+    {
+      "date": "Nov 29, 2026",
+      "money": [
+        "-$440.32"
+      ],
+      "orderId": "111-9000031-9000031",
+      "status": "charged",
+      "text": "Nov 29, 2026·Amazon.com Visa ••••0000 Order #111-9000031-9000031 -$440.32 Charged"
+    },
+    {
+      "date": "Nov 29, 2026",
+      "money": [
+        "-$47.28"
+      ],
+      "orderId": "113-9000032-9000032",
+      "status": "charged",
+      "text": "Nov 29, 2026·AMZN Mktp US Visa ••••0000 Order #113-9000032-9000032 -$47.28 Charged"
+    },
+    {
+      "date": "Nov 29, 2026",
+      "money": [
+        "-$18.38"
+      ],
+      "orderId": "111-9000033-9000033",
+      "status": "charged",
+      "text": "Nov 29, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000033-9000033 -$18.38 Charged"
+    },
+    {
+      "date": "Nov 29, 2026",
+      "money": [
+        "-$8.96"
+      ],
+      "orderId": "113-9000034-9000034",
+      "status": "charged",
+      "text": "Nov 29, 2026·Amazon.com Visa ••••0000 Order #113-9000034-9000034 -$8.96 Charged"
+    },
+    {
+      "date": "Nov 29, 2026",
+      "money": [
+        "-$76.20"
+      ],
+      "orderId": "111-9000033-9000033",
+      "status": "charged",
+      "text": "Nov 29, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000033-9000033 -$76.20 Charged"
+    },
+    {
+      "date": "Nov 28, 2026",
+      "money": [
+        "-$330.68"
+      ],
+      "orderId": "111-9000035-9000035",
+      "status": "charged",
+      "text": "Nov 28, 2026·Amazon.com Visa ••••0000 Order #111-9000035-9000035 -$330.68 Charged"
+    },
+    {
+      "date": "Nov 28, 2026",
+      "money": [
+        "-$107.12"
+      ],
+      "orderId": "111-9000036-9000036",
+      "status": "charged",
+      "text": "Nov 28, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000036-9000036 -$107.12 Charged"
+    },
+    {
+      "date": "Nov 27, 2026",
+      "money": [
+        "-$184.66"
+      ],
+      "orderId": "D01-9000037-9000037",
+      "status": "charged",
+      "text": "Nov 27, 2026·AMZN Digital Visa ••••0000 Order #D01-9000037-9000037 -$184.66 Charged"
+    },
+    {
+      "date": "Nov 26, 2026",
+      "money": [
+        "-$29.26"
+      ],
+      "orderId": "111-9000036-9000036",
+      "status": "charged",
+      "text": "Nov 26, 2026·AMZN Mktp US Store Card Order #111-9000036-9000036 -$29.26 Charged"
+    },
+    {
+      "date": "Nov 24, 2026",
+      "money": [
+        "-$32.88"
+      ],
+      "orderId": "111-9000038-9000038",
+      "status": "charged",
+      "text": "Nov 24, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000038-9000038 -$32.88 Charged"
+    },
+    {
+      "date": "Nov 24, 2026",
+      "money": [
+        "-$50.02"
+      ],
+      "orderId": "111-9000039-9000039",
+      "status": "charged",
+      "text": "Nov 24, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000039-9000039 -$50.02 Charged"
+    },
+    {
+      "date": "Nov 24, 2026",
+      "money": [
+        "-$137.98"
+      ],
+      "orderId": "111-9000040-9000040",
+      "status": "charged",
+      "text": "Nov 24, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000040-9000040 -$137.98 Charged"
+    },
+    {
+      "date": "Nov 24, 2026",
+      "money": [
+        "-$41.12"
+      ],
+      "orderId": "111-9000041-9000041",
+      "status": "charged",
+      "text": "Nov 24, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000041-9000041 -$41.12 Charged"
+    },
+    {
+      "date": "Nov 24, 2026",
+      "money": [
+        "-$207.80"
+      ],
+      "orderId": "111-9000042-9000042",
+      "status": "charged",
+      "text": "Nov 24, 2026·Amazon.com Visa ••••0000 Order #111-9000042-9000042 -$207.80 Charged"
+    },
+    {
+      "date": "Nov 23, 2026",
+      "money": [
+        "-$21.42"
+      ],
+      "orderId": "113-9000043-9000043",
+      "status": "charged",
+      "text": "Nov 23, 2026·AMZN Mktp US Visa ••••0000 Order #113-9000043-9000043 -$21.42 Charged"
+    },
+    {
+      "date": "Nov 23, 2026",
+      "money": [
+        "-$38.86"
+      ],
+      "orderId": "111-9000044-9000044",
+      "status": "charged",
+      "text": "Nov 23, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000044-9000044 -$38.86 Charged"
+    },
+    {
+      "date": "Nov 23, 2026",
+      "money": [
+        "-$55.02"
+      ],
+      "orderId": "111-9000045-9000045",
+      "status": "charged",
+      "text": "Nov 23, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000045-9000045 -$55.02 Charged"
+    },
+    {
+      "date": "Nov 22, 2026",
+      "money": [
+        "-$59.94"
+      ],
+      "orderId": "111-9000045-9000045",
+      "status": "charged",
+      "text": "Nov 22, 2026·AMZN Mktp US Store Card Order #111-9000045-9000045 -$59.94 Charged"
+    },
+    {
+      "date": "Nov 17, 2026",
+      "money": [
+        "-$460.18"
+      ],
+      "orderId": "111-9000046-9000046",
+      "status": "charged",
+      "text": "Nov 17, 2026·Amazon.com Visa ••••0000 Order #111-9000046-9000046 -$460.18 Charged"
+    },
+    {
+      "date": "Nov 16, 2026",
+      "money": [
+        "-$21.62"
+      ],
+      "orderId": "114-9000047-9000047",
+      "status": "charged",
+      "text": "Nov 16, 2026·AMZN Mktp US Visa ••••0000 Order #114-9000047-9000047 -$21.62 Charged"
+    },
+    {
+      "date": "Nov 15, 2026",
+      "money": [
+        "-$86.58"
+      ],
+      "orderId": "111-9000048-9000048",
+      "status": "charged",
+      "text": "Nov 15, 2026·AMZN Mktp US Visa ••••0000 Order #111-9000048-9000048 -$86.58 Charged"
+    }
+  ],
+  "scroll": {
+    "passes": 2,
+    "stopReason": "reached-min-date"
+  },
+  "title": "Your Payments"
+}

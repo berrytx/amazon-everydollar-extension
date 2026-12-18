@@ -1,0 +1,18 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Build output
+dist/
+*.zip
+
+# Logs / local env
+*.log
+.env
+.env.*
+
+# Dependencies (the extension itself has no build step)
+node_modules/

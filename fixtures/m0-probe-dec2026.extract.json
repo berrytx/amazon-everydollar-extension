@@ -1,0 +1,1372 @@
+{
+  "_note": "Anonymized extract of the M0 probe output (Dec 2026 budget). Kept small for parser/matcher tests.",
+  "meta": {
+    "href": "https://www.everydollar.com/app/budget",
+    "csrfPresent": true,
+    "csrfSource": "window._CSRF",
+    "windowKeysWithCsrf": [
+      "_CSRF"
+    ],
+    "cookieNames": [
+      "example_session",
+      "example_preferences"
+    ],
+    "errors": []
+  },
+  "budget": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "date": "2026-12-01",
+    "lifecycleStatus": "OPEN",
+    "bufferAmountCents": 0,
+    "oldIncomeAmountCents": 0,
+    "groups": [
+      {
+        "id": "900000000000000001",
+        "label": "Income",
+        "type": "income"
+      },
+      {
+        "id": "900000000000000002",
+        "label": "Giving",
+        "type": "giving"
+      },
+      {
+        "id": "900000000000000003",
+        "label": "Savings",
+        "type": "savings"
+      },
+      {
+        "id": "900000000000000004",
+        "label": "Housing",
+        "type": "expense"
+      },
+      {
+        "id": "900000000000000005",
+        "label": "Transportation",
+        "type": "expense"
+      },
+      {
+        "id": "900000000000000006",
+        "label": "Food",
+        "type": "expense"
+      },
+      {
+        "id": "900000000000000007",
+        "label": "Personal",
+        "type": "expense"
+      },
+      {
+        "id": "900000000000000008",
+        "label": "Lifestyle",
+        "type": "expense"
+      },
+      {
+        "id": "900000000000000009",
+        "label": "School",
+        "type": "expense"
+      },
+      {
+        "id": "900000000000000010",
+        "label": "Health",
+        "type": "expense"
+      },
+      {
+        "id": "900000000000000011",
+        "label": "Insurance",
+        "type": "expense"
+      },
+      {
+        "id": "900000000000000012",
+        "label": "Debt",
+        "type": "debt"
+      },
+      {
+        "id": "900000000000000013",
+        "label": "Office / Tech",
+        "type": "expense"
+      },
+      {
+        "id": "900000000000000014",
+        "label": "Miscellaneous",
+        "type": "expense"
+      }
+    ],
+    "itemsColumns": [
+      "numericItemId",
+      "label",
+      "group",
+      "type",
+      "amountBudgetedCents",
+      "carryOverBalanceCents"
+    ],
+    "items": [
+      [
+        9000000001,
+        "Income line 1",
+        "Income",
+        "income",
+        6000,
+        0
+      ],
+      [
+        9000000002,
+        "Income line 2",
+        "Income",
+        "income",
+        7000,
+        0
+      ],
+      [
+        9000000003,
+        "Income line 3",
+        "Income",
+        "income",
+        8000,
+        0
+      ],
+      [
+        9000000004,
+        "Income line 4",
+        "Income",
+        "income",
+        9000,
+        0
+      ],
+      [
+        9000000005,
+        "Income line 5",
+        "Income",
+        "income",
+        10000,
+        0
+      ],
+      [
+        9000000006,
+        "Income line 6",
+        "Income",
+        "income",
+        11000,
+        0
+      ],
+      [
+        9000000007,
+        "Income line 7",
+        "Income",
+        "income",
+        12000,
+        0
+      ],
+      [
+        9000000008,
+        "Income line 8",
+        "Income",
+        "income",
+        13000,
+        0
+      ],
+      [
+        9000000009,
+        "Income line 9",
+        "Income",
+        "income",
+        14000,
+        0
+      ],
+      [
+        9000000010,
+        "Income line 10",
+        "Income",
+        "income",
+        5000,
+        0
+      ],
+      [
+        9000000011,
+        "Income line 11",
+        "Income",
+        "income",
+        6000,
+        0
+      ],
+      [
+        9000000012,
+        "Income line 12",
+        "Income",
+        "income",
+        7000,
+        0
+      ],
+      [
+        9000000013,
+        "Giving line 1",
+        "Giving",
+        "expense",
+        8000,
+        0
+      ],
+      [
+        9000000014,
+        "Savings line 1",
+        "Savings",
+        "sinking_fund",
+        9000,
+        0
+      ],
+      [
+        9000000015,
+        "Savings line 2",
+        "Savings",
+        "expense",
+        10000,
+        0
+      ],
+      [
+        9000000016,
+        "Savings line 3",
+        "Savings",
+        "sinking_fund",
+        11000,
+        0
+      ],
+      [
+        9000000017,
+        "Housing line 1",
+        "Housing",
+        "expense",
+        12000,
+        0
+      ],
+      [
+        9000000018,
+        "Housing line 2",
+        "Housing",
+        "expense",
+        13000,
+        0
+      ],
+      [
+        9000000019,
+        "Housing line 3",
+        "Housing",
+        "expense",
+        14000,
+        0
+      ],
+      [
+        9000000020,
+        "Housing line 4",
+        "Housing",
+        "expense",
+        5000,
+        0
+      ],
+      [
+        9000000021,
+        "Housing line 5",
+        "Housing",
+        "expense",
+        6000,
+        0
+      ],
+      [
+        9000000022,
+        "Housing line 6",
+        "Housing",
+        "expense",
+        7000,
+        0
+      ],
+      [
+        9000000023,
+        "Housing line 7",
+        "Housing",
+        "expense",
+        8000,
+        0
+      ],
+      [
+        9000000024,
+        "Housing line 8",
+        "Housing",
+        "expense",
+        9000,
+        0
+      ],
+      [
+        9000000025,
+        "Housing line 9",
+        "Housing",
+        "expense",
+        10000,
+        0
+      ],
+      [
+        9000000026,
+        "Transportation line 1",
+        "Transportation",
+        "expense",
+        11000,
+        0
+      ],
+      [
+        9000000027,
+        "Transportation line 2",
+        "Transportation",
+        "expense",
+        12000,
+        0
+      ],
+      [
+        9000000028,
+        "Transportation line 3",
+        "Transportation",
+        "expense",
+        13000,
+        0
+      ],
+      [
+        9000000029,
+        "Transportation line 4",
+        "Transportation",
+        "sinking_fund",
+        14000,
+        0
+      ],
+      [
+        9000000030,
+        "Food line 1",
+        "Food",
+        "expense",
+        5000,
+        0
+      ],
+      [
+        9000000031,
+        "Food line 2",
+        "Food",
+        "expense",
+        6000,
+        0
+      ],
+      [
+        9000000032,
+        "Personal line 1",
+        "Personal",
+        "expense",
+        7000,
+        0
+      ],
+      [
+        9000000033,
+        "Personal line 2",
+        "Personal",
+        "expense",
+        8000,
+        0
+      ],
+      [
+        9000000034,
+        "Personal line 3",
+        "Personal",
+        "expense",
+        9000,
+        0
+      ],
+      [
+        9000000035,
+        "Personal line 4",
+        "Personal",
+        "expense",
+        10000,
+        0
+      ],
+      [
+        9000000036,
+        "Personal line 5",
+        "Personal",
+        "expense",
+        11000,
+        0
+      ],
+      [
+        9000000037,
+        "Personal line 6",
+        "Personal",
+        "expense",
+        12000,
+        0
+      ],
+      [
+        9000000038,
+        "Personal line 7",
+        "Personal",
+        "expense",
+        13000,
+        0
+      ],
+      [
+        9000000039,
+        "Personal line 8",
+        "Personal",
+        "expense",
+        14000,
+        0
+      ],
+      [
+        9000000040,
+        "Personal line 9",
+        "Personal",
+        "expense",
+        5000,
+        0
+      ],
+      [
+        9000000041,
+        "Personal line 10",
+        "Personal",
+        "expense",
+        6000,
+        0
+      ],
+      [
+        9000000042,
+        "Personal line 11",
+        "Personal",
+        "expense",
+        7000,
+        0
+      ],
+      [
+        9000000043,
+        "Lifestyle line 1",
+        "Lifestyle",
+        "expense",
+        8000,
+        0
+      ],
+      [
+        9000000044,
+        "Lifestyle line 2",
+        "Lifestyle",
+        "expense",
+        9000,
+        0
+      ],
+      [
+        9000000045,
+        "Lifestyle line 3",
+        "Lifestyle",
+        "expense",
+        10000,
+        0
+      ],
+      [
+        9000000046,
+        "Lifestyle line 4",
+        "Lifestyle",
+        "expense",
+        11000,
+        0
+      ],
+      [
+        9000000047,
+        "Lifestyle line 5",
+        "Lifestyle",
+        "expense",
+        12000,
+        0
+      ],
+      [
+        9000000048,
+        "Lifestyle line 6",
+        "Lifestyle",
+        "expense",
+        13000,
+        0
+      ],
+      [
+        9000000049,
+        "Lifestyle line 7",
+        "Lifestyle",
+        "expense",
+        14000,
+        0
+      ],
+      [
+        9000000050,
+        "Lifestyle line 8",
+        "Lifestyle",
+        "expense",
+        5000,
+        0
+      ],
+      [
+        9000000051,
+        "Lifestyle line 9",
+        "Lifestyle",
+        "expense",
+        6000,
+        0
+      ],
+      [
+        9000000052,
+        "Lifestyle line 10",
+        "Lifestyle",
+        "expense",
+        7000,
+        0
+      ],
+      [
+        9000000053,
+        "Lifestyle line 11",
+        "Lifestyle",
+        "expense",
+        8000,
+        0
+      ],
+      [
+        9000000054,
+        "Lifestyle line 12",
+        "Lifestyle",
+        "expense",
+        9000,
+        0
+      ],
+      [
+        9000000055,
+        "Lifestyle line 13",
+        "Lifestyle",
+        "expense",
+        10000,
+        0
+      ],
+      [
+        9000000056,
+        "Lifestyle line 14",
+        "Lifestyle",
+        "expense",
+        11000,
+        0
+      ],
+      [
+        9000000057,
+        "School line 1",
+        "School",
+        "expense",
+        12000,
+        0
+      ],
+      [
+        9000000058,
+        "Health line 1",
+        "Health",
+        "expense",
+        13000,
+        0
+      ],
+      [
+        9000000059,
+        "Health line 2",
+        "Health",
+        "expense",
+        14000,
+        0
+      ],
+      [
+        9000000060,
+        "Health line 3",
+        "Health",
+        "expense",
+        5000,
+        0
+      ],
+      [
+        9000000061,
+        "Health line 4",
+        "Health",
+        "expense",
+        6000,
+        0
+      ],
+      [
+        9000000062,
+        "Health line 5",
+        "Health",
+        "sinking_fund",
+        7000,
+        0
+      ],
+      [
+        9000000063,
+        "Health line 6",
+        "Health",
+        "expense",
+        8000,
+        0
+      ],
+      [
+        9000000064,
+        "Health line 7",
+        "Health",
+        "expense",
+        9000,
+        0
+      ],
+      [
+        9000000065,
+        "Health line 8",
+        "Health",
+        "expense",
+        10000,
+        0
+      ],
+      [
+        9000000066,
+        "Health line 9",
+        "Health",
+        "expense",
+        11000,
+        0
+      ],
+      [
+        9000000067,
+        "Insurance line 1",
+        "Insurance",
+        "expense",
+        12000,
+        0
+      ],
+      [
+        9000000068,
+        "Insurance line 2",
+        "Insurance",
+        "expense",
+        13000,
+        0
+      ],
+      [
+        9000000069,
+        "Insurance line 3",
+        "Insurance",
+        "expense",
+        14000,
+        0
+      ],
+      [
+        9000000070,
+        "Insurance line 4",
+        "Insurance",
+        "expense",
+        5000,
+        0
+      ],
+      [
+        9000000071,
+        "Insurance line 5",
+        "Insurance",
+        "expense",
+        6000,
+        0
+      ],
+      [
+        9000000072,
+        "Insurance line 6",
+        "Insurance",
+        "expense",
+        7000,
+        0
+      ],
+      [
+        9000000073,
+        "Insurance line 7",
+        "Insurance",
+        "expense",
+        8000,
+        0
+      ],
+      [
+        9000000074,
+        "Debt line 1",
+        "Debt",
+        "debt",
+        9000,
+        0
+      ],
+      [
+        9000000075,
+        "Debt line 2",
+        "Debt",
+        "debt",
+        10000,
+        0
+      ],
+      [
+        9000000076,
+        "Office / Tech line 1",
+        "Office / Tech",
+        "expense",
+        11000,
+        0
+      ],
+      [
+        9000000077,
+        "Office / Tech line 2",
+        "Office / Tech",
+        "expense",
+        12000,
+        0
+      ],
+      [
+        9000000078,
+        "Miscellaneous line 1",
+        "Miscellaneous",
+        "expense",
+        13000,
+        0
+      ],
+      [
+        9000000079,
+        "Miscellaneous line 2",
+        "Miscellaneous",
+        "expense",
+        14000,
+        0
+      ],
+      [
+        9000000080,
+        "Miscellaneous line 3",
+        "Miscellaneous",
+        "expense",
+        5000,
+        0
+      ],
+      [
+        9000000081,
+        "Miscellaneous line 4",
+        "Miscellaneous",
+        "sinking_fund",
+        6000,
+        0
+      ],
+      [
+        9000000082,
+        "Miscellaneous line 5",
+        "Miscellaneous",
+        "expense",
+        7000,
+        0
+      ],
+      [
+        9000000083,
+        "Miscellaneous line 6",
+        "Miscellaneous",
+        "expense",
+        8000,
+        0
+      ],
+      [
+        9000000084,
+        "Miscellaneous line 7",
+        "Miscellaneous",
+        "expense",
+        9000,
+        0
+      ],
+      [
+        9000000085,
+        "Miscellaneous line 8",
+        "Miscellaneous",
+        "expense",
+        10000,
+        0
+      ],
+      [
+        9000000086,
+        "Miscellaneous line 9",
+        "Miscellaneous",
+        "expense",
+        11000,
+        0
+      ],
+      [
+        9000000087,
+        "Miscellaneous line 10",
+        "Miscellaneous",
+        "expense",
+        12000,
+        0
+      ],
+      [
+        9000000088,
+        "Miscellaneous line 11",
+        "Miscellaneous",
+        "expense",
+        13000,
+        0
+      ],
+      [
+        9000000089,
+        "Miscellaneous line 12",
+        "Miscellaneous",
+        "expense",
+        14000,
+        0
+      ],
+      [
+        9000000090,
+        "Miscellaneous line 13",
+        "Miscellaneous",
+        "expense",
+        5000,
+        0
+      ]
+    ]
+  },
+  "budgetExistence": {
+    "note": "Anonymized test fixture: selected prior/next month budget IDs.",
+    "2026": {
+      "10": "00000000-0000-4000-8000-000000000002",
+      "11": "00000000-0000-4000-8000-000000000003",
+      "12": "00000000-0000-4000-8000-000000000001"
+    }
+  },
+  "amazonCardAccountId": "900000000000000001",
+  "transactionsColumns": [
+    "id",
+    "date",
+    "merchant",
+    "amount",
+    "checkNumber",
+    "deletedAt",
+    "allocatedTo",
+    "note"
+  ],
+  "transactions": [
+    [
+      "00000000-0000-4000-8000-000000000004",
+      "2026-12-15",
+      "Credit Card Payment",
+      164138,
+      null,
+      "2026-12-16",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000005",
+      "2026-12-14",
+      "Credit Card Payment",
+      -1800000,
+      null,
+      "2026-12-16",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000006",
+      "2026-12-10",
+      "Credit Card Payment",
+      -209134,
+      null,
+      "2026-12-16",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000007",
+      "2026-12-10",
+      "Interest Paid",
+      10,
+      null,
+      "2026-12-16",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000008",
+      "2026-12-03",
+      "Credit Card Payment",
+      209134,
+      "90001624025415450740522",
+      "2026-12-16",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000009",
+      "2026-12-07",
+      "Reward Points",
+      6616,
+      null,
+      "2026-12-09",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000010",
+      "2026-12-06",
+      "Credit Card Payment",
+      -160000,
+      null,
+      "2026-12-09",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000011",
+      "2026-12-06",
+      "Credit Card Payment",
+      160000,
+      "90006401371079416278794",
+      "2026-12-09",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000012",
+      "2026-12-04",
+      "Credit Card Payment",
+      600000,
+      null,
+      "2026-12-06",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000013",
+      "2026-12-03",
+      "Credit Card Payment",
+      -600000,
+      null,
+      "2026-12-06",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000014",
+      "2026-12-02",
+      "Reward Points",
+      18042,
+      null,
+      "2026-12-04",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000015",
+      "2026-12-01",
+      "Credit Card Payment",
+      -500000,
+      null,
+      "2026-12-04",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000016",
+      "2026-12-01",
+      "Credit Card Payment",
+      500000,
+      null,
+      "2026-12-04",
+      null,
+      "tombstone"
+    ],
+    [
+      "00000000-0000-4000-8000-000000000017",
+      "2026-12-14",
+      "Amazon",
+      -4112,
+      "90006100721101701736503",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000018",
+      "2026-12-14",
+      "Amazon",
+      -3894,
+      "90006523850274222463231",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000019",
+      "2026-12-14",
+      "Amazon",
+      -17524,
+      "90006443560796813919087",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000020",
+      "2026-12-14",
+      "Amazon",
+      -8948,
+      "90002161986569604858291",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000021",
+      "2026-12-14",
+      "Amazon",
+      -6492,
+      "90004200650615658930478",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000022",
+      "2026-12-14",
+      "Amazon",
+      -3666,
+      "90004341922295566932533",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000023",
+      "2026-12-13",
+      "Amazon",
+      -7356,
+      "90009034192251874015430",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000024",
+      "2026-12-11",
+      "Amazon",
+      -8650,
+      "90002670927031131318853",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000025",
+      "2026-12-10",
+      "Amazon",
+      4110,
+      "90003251618308339065598",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000026",
+      "2026-12-10",
+      "Amazon",
+      4110,
+      "90001402162032850356295",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000027",
+      "2026-12-10",
+      "Amazon",
+      4110,
+      "90005080182982577265533",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000028",
+      "2026-12-10",
+      "Amazon",
+      4110,
+      "90003595826177346646323",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000029",
+      "2026-12-10",
+      "Amazon",
+      -2844,
+      "90006370733388430066902",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000030",
+      "2026-12-10",
+      "Amazon",
+      -3678,
+      "90001389982131650436499",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000031",
+      "2026-12-08",
+      "Amazon Prime",
+      -30094,
+      "90004260389491814558239",
+      null,
+      "Prime Subscription",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000032",
+      "2026-12-08",
+      "Amazon - item 1",
+      -1946,
+      "90001385791554072974161",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000033",
+      "2026-12-06",
+      "Amazon - item 2",
+      -6060,
+      "90006613651554236455168",
+      null,
+      null,
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000034",
+      "2026-12-06",
+      "Amazon - item 3",
+      -4010,
+      "90008959939882058960710",
+      null,
+      "Books",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000035",
+      "2026-12-06",
+      "Amazon - item 4",
+      -68606,
+      "90008553795521190935176",
+      null,
+      "Groceries",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000036",
+      "2026-12-04",
+      "Amazon",
+      -326,
+      "90002186528816811641270",
+      null,
+      "Christmas",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000037",
+      "2026-12-04",
+      "Amazon - item 5",
+      -2804,
+      "90002460451462503930919",
+      null,
+      "Kitchen",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000038",
+      "2026-12-04",
+      "Amazon - item 6",
+      -5502,
+      "90008305165239470796678",
+      null,
+      "Supplements/Vitamins",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000039",
+      "2026-12-04",
+      "Amazon - item 7",
+      -5554,
+      "90004034021162937799905",
+      null,
+      "Toiletries/Hygiene",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000040",
+      "2026-12-04",
+      "Amazon - item 8",
+      -2878,
+      "90004235481004187447289",
+      null,
+      "Kitchen",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000041",
+      "2026-12-04",
+      "Amazon - item 9",
+      -16440,
+      "90005260580974609824768",
+      null,
+      "Returns / Refunds",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000042",
+      "2026-12-04",
+      "Amazon - item 10",
+      -10980,
+      "90005590068988128631043",
+      null,
+      "Groceries",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000043",
+      "2026-12-03",
+      "Amazon - item 11",
+      -15198,
+      "90002789051784020668610",
+      null,
+      "Christmas",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000044",
+      "2026-12-03",
+      "Amazon - item 12",
+      -6118,
+      "90005094709102194044217",
+      null,
+      "Toiletries/Hygiene",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000045",
+      "2026-12-03",
+      "Amazon - item 13",
+      -3862,
+      "90001647973285416278722",
+      null,
+      "Home Maintenance/Repair/Improvement",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000046",
+      "2026-12-03",
+      "Amazon - item 14",
+      -3662,
+      "90003710616635521253547",
+      null,
+      "Toiletries/Hygiene",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000047",
+      "2026-12-03",
+      "Amazon - item 15",
+      -5778,
+      "90002772400132898364715",
+      null,
+      "Supplements/Vitamins",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000048",
+      "2026-12-03",
+      "Amazon - item 16",
+      -3226,
+      "90003913363158652732143",
+      null,
+      "Groceries",
+      null
+    ],
+    [
+      "00000000-0000-4000-8000-000000000049",
+      "2026-12-01",
+      "Prime Video Channels",
+      -3028,
+      "90009091686519103257977",
+      null,
+      "Entertainment/Events",
+      null
+    ]
+  ],
+  "pendingUnassignedAmazon": [
+    [
+      "2026-12-14",
+      -4112
+    ],
+    [
+      "2026-12-14",
+      -3894
+    ],
+    [
+      "2026-12-14",
+      -17524
+    ],
+    [
+      "2026-12-14",
+      -8948
+    ],
+    [
+      "2026-12-14",
+      -6492
+    ],
+    [
+      "2026-12-14",
+      -3666
+    ],
+    [
+      "2026-12-13",
+      -7356
+    ],
+    [
+      "2026-12-11",
+      -8650
+    ],
+    [
+      "2026-12-10",
+      -2844
+    ],
+    [
+      "2026-12-10",
+      -3678
+    ],
+    [
+      "2026-12-08",
+      -1946
+    ],
+    [
+      "2026-12-06",
+      -6060
+    ],
+    [
+      "2026-12-10",
+      4110
+    ],
+    [
+      "2026-12-10",
+      4110
+    ],
+    [
+      "2026-12-10",
+      4110
+    ],
+    [
+      "2026-12-10",
+      4110
+    ]
+  ]
+}
