@@ -312,6 +312,15 @@ test("summarizeTitle maps long Amazon titles to short categories", () => {
   );
   assert.strictEqual(M.summarizeTitle("Some Unmatched Brand Widget XYZ 3000"), null);
   assert.strictEqual(M.summarizeTitle(""), null);
+  // "Sheet" as a quantity/craft paper is not bed linen; "Paper Chain" gets its own label.
+  assert.strictEqual(
+    M.summarizeTitle(
+      '500 Sheet Rainbow Paper Chain Strips and 52 ft Gold Star Garland Set | 3"x8.3" Paper Chain Garland for DIY Craft'
+    ),
+    "Paper chain"
+  );
+  assert.strictEqual(M.summarizeTitle("Bedsure Queen Sheets Set, Cooling Bed Sheets"), "Bed sheets");
+  assert.strictEqual(M.summarizeTitle("Charmin Ultra Soft Toilet Paper, 12 Mega Rolls"), "Toilet paper");
 });
 
 test("suggestItemsForCharge picks exact subset or subtotal plus plausible tax", () => {
@@ -465,6 +474,24 @@ test("multi-item selection combines short labels for description and note", () =
   assert.strictEqual(note.split("\n")[1], "https://www.amazon.com/gp/your-account/order-details?orderID=111-0000009-0000009");
 });
 
+test("description prefix and date windows are configurable / not hard-coded", () => {
+  assert.strictEqual(M.DEFAULT_DESCRIPTION_PREFIX, "Amazon - ");
+  assert.strictEqual(M.ORDER_TITLES_VERSION, 5);
+  assert.strictEqual(M.proposedDescriptionForTitles(["Nike Running Shoes Men White Size 10"], "AMZ: "), "AMZ: Shoes");
+  assert.strictEqual(M.proposedDescriptionForTitles(["Nike Running Shoes Men White Size 10"], ""), "Shoes");
+  // A custom prefix marks an EveryDollar row as already named.
+  const withCustomPrefix = M.normalizeEdTransactions(
+    [{ id: "t1", date: "2026-12-10", merchant: "AMZ: Shoes", amount: -3000, deletedAt: null, allocations: [] }],
+    { descriptionPrefix: "AMZ: ", allMerchants: true }
+  );
+  assert.strictEqual(withCustomPrefix[0].alreadyNamed, true);
+  const withDefaultPrefix = M.normalizeEdTransactions(
+    [{ id: "t2", date: "2026-12-10", merchant: "AMZ: Shoes", amount: -3000, deletedAt: null, allocations: [] }],
+    { descriptionPrefix: "Amazon - ", allMerchants: true }
+  );
+  assert.strictEqual(withDefaultPrefix[0].alreadyNamed, false);
+});
+
 test("applyItemChoices selects multiple titles per transaction and drives staged output", () => {
   const romper = "Tinypainter Baby Boy Christmas Santa/Truck Embroidery Romper Jumpsuit";
   const shoes = "Nike Running Shoes Men White Size 10";
@@ -550,6 +577,38 @@ test("allocationFor builds a single whole allocation for the full amount", () =>
   assert.strictEqual(a.transactionId, "urn:everydollar:budget:transaction:t1");
   assert.strictEqual(a.whole, true);
   assert.strictEqual(M.allocationFor({ item: null }), null);
+});
+
+test("refund rows match positive EveryDollar transactions 1:1 (same naming as charges)", () => {
+  const rows = [
+    { date: "Dec 09, 2026", money: ["+$20.55"], status: "refunded", orderId: "111-9000123-9000123", text: "AMZN Mktp US Prime Visa Order #111-9000123-9000123 +$20.55 Refunded" },
+    { date: "Dec 09, 2026", money: ["+$20.55"], status: "refunded", orderId: "111-9000123-9000123", text: "AMZN Mktp US Prime Visa Order #111-9000123-9000123 +$20.55 Refunded" },
+  ];
+  const charges = M.normalizeAmazonCharges(rows);
+  assert.strictEqual(charges.length, 2);
+  assert.ok(charges.every((c) => c.amountCents === 2055 && c.status === "refunded"));
+  assert.strictEqual(new Set(charges.map((c) => c.id)).size, 2);
+  const transactions = [
+    { id: "r1", date: "2026-12-10", merchant: "Amazon", amountCents: 2055, allocations: [], isUnassigned: true },
+    { id: "r2", date: "2026-12-11", merchant: "Amazon", amountCents: 2055, allocations: [], isUnassigned: true },
+  ];
+  const orders = { "111-9000123-9000123": { titles: ["Cotton sheet set"], items: [{ title: "Cotton sheet set", price: "$20.55", priceCents: 2055 }] } };
+  const res = M.matchTransactions({ transactions, charges, orders });
+  const matched = res.proposals.filter((p) => p.match);
+  assert.strictEqual(matched.length, 2);
+  assert.ok(matched.every((p) => p.isRefund && p.match.kind === "product" && p.status === "proposed"));
+  assert.ok(matched.every((p) => p.match.orderId === "111-9000123-9000123"));
+  const out = M.buildStagedOutput({ res, orders, edData: null, scan: null }, {});
+  assert.strictEqual(out.staged.length, 2);
+  assert.ok(out.staged.every((s) => s.isRefund && /^Amazon - /.test(s.proposedDescription)));
+  // A partial refund that equals one item of a multi-item order pre-selects that item.
+  const items = [
+    { title: "Blue widget", price: "$10.00", priceCents: 1000 },
+    { title: "Red gadget", price: "$20.55", priceCents: 2055 },
+  ];
+  const sug = M.suggestItemsForCharge(items, 2055);
+  assert.ok(sug && sug.exact);
+  assert.deepStrictEqual(sug.indices, [1]);
 });
 
 // ---------- summary ----------

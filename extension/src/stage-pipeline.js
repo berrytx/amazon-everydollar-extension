@@ -21,12 +21,31 @@ const WRITE_STATUS_KEY = "m2WriteStatus";
 const ED_WRITE_AUDIT_KEY = "edWriteAudit";
 const ORDER_TITLE_CHOICE_KEY = "orderTitleChoice"; // legacy single-choice dropdown
 const TXN_ITEM_CHOICE_KEY = "txnItemChoices"; // per-transaction multi-item selections
-const STAGE_ORDER_TITLES_VERSION = 5; // keep in sync with background.js
+const STAGE_ORDER_TITLES_VERSION = EDMatcher.ORDER_TITLES_VERSION; // shared with background.js (single source in matcher.js)
 const ED_WRITE_GAP_MS = 2200; // >=2s between EveryDollar API calls
 const ED_BACKUPS_KEY = "edBackups";
 const ED_BACKUP_KEEP = 5; // keep the last few backups only (storage-friendly)
 
 const _stageSleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// User-configurable settings live in chrome.storage.local under `edSettings`.
+// Defaults live in matcher.js constants so they have one source of truth.
+async function readEdSettings() {
+  const defaults = {
+    descriptionPrefix: EDMatcher.DEFAULT_DESCRIPTION_PREFIX,
+    dateWindowDays: EDMatcher.DEFAULT_DATE_WINDOW_DAYS,
+    hardDateWindowDays: EDMatcher.HARD_DATE_WINDOW_DAYS,
+    edSince: "",
+    amazonSince: "",
+  };
+  try {
+    const got = await chrome.storage.local.get("edSettings");
+    const s = got.edSettings && typeof got.edSettings === "object" ? got.edSettings : {};
+    return { ...defaults, ...s };
+  } catch {
+    return defaults;
+  }
+}
 
 let _stageLogChain = Promise.resolve();
 
@@ -220,12 +239,17 @@ async function persistAmazonScan(scan) {
 
 async function computeMatchFrom(scan, edData) {
   if (!edData) return { ok: false, error: "Missing EveryDollar probe." };
+  const settings = await readEdSettings();
   const transBody = edData.transactions && edData.transactions.body;
   if (!transBody) {
     return { ok: false, error: "EveryDollar probe has no transactions body — re-run the probe." };
   }
-  const transactions = EDMatcher.normalizeEdTransactions(transBody);
-  const targets = EDMatcher.newAmazonTargets(transBody);
+  const transactions = EDMatcher.normalizeEdTransactions(transBody, {
+    descriptionPrefix: settings.descriptionPrefix,
+  });
+  const targets = EDMatcher.newAmazonTargets(transBody, {
+    descriptionPrefix: settings.descriptionPrefix,
+  });
   if (!scan && targets.length) {
     return { ok: false, error: "Missing Amazon payments scan." };
   }
@@ -246,7 +270,9 @@ async function computeMatchFrom(scan, edData) {
     transactions,
     charges,
     orders,
-    dateWindowDays: 10,
+    dateWindowDays: Number(settings.dateWindowDays) || EDMatcher.DEFAULT_DATE_WINDOW_DAYS,
+    hardWindowDays: Number(settings.hardDateWindowDays) || EDMatcher.HARD_DATE_WINDOW_DAYS,
+    descriptionPrefix: settings.descriptionPrefix,
   });
   return { ok: true, res, orders, scan, edData, targets };
 }
@@ -384,6 +410,32 @@ async function restorePriorTab(tabId) {
   } catch {}
 }
 
+// Re-open the toolbar popup after a pipeline finishes. Chrome dismisses the
+// action popup whenever another tab is activated (which the scan does to let
+// Amazon's grid lazy-load), and there was no way to bring it back until
+// chrome.action.openPopup() (Chrome 127+). Silently no-ops when unsupported,
+// when the full-tab view is being used (it updates itself), or when a popup is
+// already open.
+async function reopenActionPopup() {
+  try {
+    if (!chrome.action || typeof chrome.action.openPopup !== "function") return;
+    const fullViewUrl = chrome.runtime.getURL("src/popup.html");
+    let active = null;
+    try {
+      const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+      active = tabs && tabs[0] ? tabs[0] : null;
+    } catch {}
+    if (active && (active.url || "").startsWith(fullViewUrl)) return;
+    if (chrome.runtime && typeof chrome.runtime.getContexts === "function") {
+      try {
+        const ctxs = await chrome.runtime.getContexts({ contextTypes: ["POPUP"] });
+        if (ctxs && ctxs.length) return;
+      } catch {}
+    }
+    await chrome.action.openPopup();
+  } catch {}
+}
+
 async function runAutoStagePipeline(msg) {
   let returnTabId = null;
   try {
@@ -395,6 +447,7 @@ async function runAutoStagePipeline(msg) {
   startStageKeepAlive();
   const startedAt = new Date().toISOString();
   const warnings = [];
+  const settings = await readEdSettings();
   const fail = async (error, extra) => {
     await stageLog("error", error, extra);
     await stageSetStatus({
@@ -465,8 +518,12 @@ async function runAutoStagePipeline(msg) {
       return await fail("EveryDollar probe has no transactions body — re-run the probe.");
     }
 
-    const allEd = EDMatcher.normalizeEdTransactions(transBody);
-    const targets = EDMatcher.newAmazonTargets(transBody);
+    const allEd = EDMatcher.normalizeEdTransactions(transBody, {
+      descriptionPrefix: settings.descriptionPrefix,
+    });
+    const targets = EDMatcher.newAmazonTargets(transBody, {
+      descriptionPrefix: settings.descriptionPrefix,
+    });
     const targetList = targets.map((t) => ({
       txnId: t.id,
       date: t.date,
@@ -483,7 +540,8 @@ async function runAutoStagePipeline(msg) {
     });
 
     // ---------- Step 2: target-driven Amazon scan (skipped when nothing to find) ----------
-    const HARD_DAYS = EDMatcher.HARD_DATE_WINDOW_DAYS;
+    const HARD_DAYS =
+      Number(settings.hardDateWindowDays) || EDMatcher.HARD_DATE_WINDOW_DAYS;
     let scanData = null;
     let scanRes = null;
     const amazonScanSkipped = targets.length === 0;
@@ -633,13 +691,23 @@ async function runAutoStagePipeline(msg) {
       amazonScanSkippedReason: amazonScanSkipped
         ? "no new unassigned plain 'Amazon' transactions in EveryDollar — Amazon grid not scanned"
         : null,
+      descriptionPrefix: settings.descriptionPrefix,
+      dateWindowDays: Number(settings.dateWindowDays) || EDMatcher.DEFAULT_DATE_WINDOW_DAYS,
     });
     out.targets = m.targets
       ? m.targets.map((t) => ({ txnId: t.id, date: t.date, amountCents: t.amountCents, merchant: t.merchant }))
       : [];
     if (warnings.length) out.warnings = warnings;
 
-    const budget = EDMatcher.extractBudgetItems(edData.budget && edData.budget.body);
+    const budget = {
+      ...EDMatcher.extractBudgetItems(edData.budget && edData.budget.body),
+      capturedAt: new Date().toISOString(),
+    };
+    if (budget.items.length) {
+      try {
+        await chrome.storage.local.set({ edBudget: budget });
+      } catch {}
+    }
 
     // Result stays in extension storage; no automatic file download.
     const filename = null;
@@ -689,6 +757,10 @@ async function runAutoStagePipeline(msg) {
     _autoStageRunning = false;
     stopStageKeepAlive();
     await restorePriorTab(returnTabId);
+    // Give the tab switch a beat, then bring the popup back so the user can
+    // review the results without clicking the toolbar icon again.
+    await _stageSleep(200);
+    await reopenActionPopup();
   }
 }
 
@@ -1066,8 +1138,32 @@ async function runM2ApplyPipeline(msg) {
         for (const s of stored.out.staged) {
           const r = writeResults.find((x) => x && x.txnId === s.txnId && x.ok);
           if (r) {
+            // Record the merchant/note that was actually written (a user may
+            // have edited the title in the extension) so the review card shows
+            // the real update after the batch, not the original suggestion.
+            const applied = items.find((x) => x && x.txnId === s.txnId);
+            const merchant =
+              (applied && applied.merchant) || r.merchant || s.proposedDescription || null;
+            const note =
+              applied && applied.note != null
+                ? applied.note
+                : r.note != null
+                ? r.note
+                : s.proposedNote || null;
             s.executed = true;
-            s.writeResult = { ok: true, putStatus: r.putStatus, verified: r.verified };
+            s.writeResult = {
+              ok: true,
+              putStatus: r.putStatus,
+              verified: r.verified,
+              merchant,
+              note,
+            };
+            if (merchant) s.proposedDescription = merchant;
+            if (note != null) s.proposedNote = note;
+            if (s.after) {
+              if (merchant) s.after.merchant = merchant;
+              if (note != null) s.after.note = note;
+            }
           }
         }
         stored.out.mode = "applied";

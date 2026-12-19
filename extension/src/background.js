@@ -11,7 +11,7 @@ const ED_MATCH = "https://www.everydollar.com/*";
 const AMAZON_MATCHES = ["https://www.amazon.com/*", "https://amazon.com/*"];
 const ED_BUDGET_URL = "https://www.everydollar.com/app/budget";
 const AMAZON_TX_URL = "https://www.amazon.com/cpe/yourpayments/transactions";
-const BG_ORDER_TITLES_VERSION = 5; // bump when order-detail title parsing changes
+const BG_ORDER_TITLES_VERSION = EDMatcher.ORDER_TITLES_VERSION; // single source: matcher.js
 
 const _bgSleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -190,6 +190,86 @@ async function pageProbe({ startDate, endDate }) {
   );
   out.budget = await get(`/budgets/search/getBudgetByDate?date=${startDate}`);
   out.budgets = await get(`/budgets`);
+  return out;
+}
+
+// Runs in the EveryDollar tab's MAIN world. Lightweight read of the user's
+// actual budget categories for the current month (falls back to the latest
+// month that exists in /budgets). Self-contained — serialized/injected.
+async function pageBudgetProbe({ date }) {
+  const out = { ok: false, date: date || null, status: null, body: null, error: null };
+  let csrf = null;
+  if (typeof window._CSRF === "string" && window._CSRF.length > 0) csrf = window._CSRF;
+  if (!csrf) {
+    const meta = document.querySelector('meta[name="csrf-token"], meta[name="csrfToken"]');
+    if (meta && meta.content) csrf = meta.content;
+  }
+  const headers = { Accept: "application/json, text/plain, */*" };
+  if (csrf) headers["x-csrf-token"] = csrf;
+
+  async function get(path) {
+    try {
+      const r = await fetch("/app/api" + path, { headers, credentials: "include" });
+      const text = await r.text();
+      let body;
+      try {
+        body = JSON.parse(text);
+      } catch {
+        body = text.slice(0, 4000);
+      }
+      return { status: r.status, ok: r.ok, body };
+    } catch (e) {
+      return { status: 0, ok: false, error: String(e) };
+    }
+  }
+
+  const hasGroups = (b) =>
+    !!(b && typeof b === "object" && Array.isArray(b.groups) && b.groups.length > 0);
+
+  const now = new Date();
+  let target =
+    date || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+  let res = await get(`/budgets/search/getBudgetByDate?date=${encodeURIComponent(target)}`);
+
+  if (!res.ok || !hasGroups(res.body)) {
+    // Current month may not exist yet (or the date was rejected). Look up the
+    // latest month present in the user's budget list and try that.
+    const all = await get("/budgets");
+    const raw = all && all.ok ? all.body : null;
+    const be = raw && raw.budgetExistence ? raw.budgetExistence : raw;
+    let best = null;
+    if (be && typeof be === "object") {
+      for (const y of Object.keys(be)) {
+        if (!/^\d{4}$/.test(y)) continue;
+        const months = be[y];
+        if (!months || typeof months !== "object") continue;
+        for (const m of Object.keys(months)) {
+          if (!/^\d{1,2}$/.test(m)) continue;
+          const score = Number(y) * 100 + Number(m);
+          if (best === null || score > best.score) {
+            best = { score, date: `${y}-${String(m).padStart(2, "0")}-01` };
+          }
+        }
+      }
+    }
+    if (best && best.date !== target) {
+      const res2 = await get(
+        `/budgets/search/getBudgetByDate?date=${encodeURIComponent(best.date)}`
+      );
+      if (res2.ok && hasGroups(res2.body)) {
+        res = res2;
+        target = best.date;
+      }
+    }
+  }
+
+  out.status = res.status;
+  out.body = res.body;
+  out.date = target;
+  out.ok = !!(res.ok && hasGroups(res.body));
+  if (!out.ok) {
+    out.error = res.error || (res.status ? `HTTP ${res.status}` : "No budget categories returned");
+  }
   return out;
 }
 
@@ -1321,6 +1401,56 @@ async function runEdProbe(msg) {
   return { ok: true, tabUrl: tab.url, tabId: tab.id, openedTab, data };
 }
 
+// Fresh read of the user's actual EveryDollar budget categories (read-only).
+// Stores the flattened list in chrome.storage.local under `edBudget` so both
+// the popup and the expanded view can use it, and returns it to the caller.
+async function runBudgetProbe(msg) {
+  let tab = null;
+  let openedTab = false;
+  try {
+    const ensured = await ensureEdBudgetTab();
+    tab = ensured.tab;
+    openedTab = ensured.opened;
+  } catch (e) {
+    return { ok: false, error: "Could not open the EveryDollar budget page: " + String(e) };
+  }
+  if (!tab) {
+    return {
+      ok: false,
+      error: `Could not open ${ED_BUDGET_URL}. Log in to EveryDollar and try again.`,
+    };
+  }
+  if (openedTab) {
+    try {
+      tab = await waitForTabLoad(tab.id, 15000);
+      await _bgSleep(1000);
+    } catch {}
+  }
+  const data = await injectMain(tab.id, pageBudgetProbe, [
+    { date: (msg && msg.date) || null },
+  ]);
+  if (!data) {
+    return { ok: false, error: "Injection returned no data (page may still be loading)." };
+  }
+  const budget = EDMatcher.extractBudgetItems(data.body);
+  if (!budget.items.length) {
+    return {
+      ok: false,
+      error: data.error || "EveryDollar returned no budget categories.",
+      budget,
+    };
+  }
+  const stored = {
+    ...budget,
+    capturedAt: new Date().toISOString(),
+    sourceDate: data.date || null,
+  };
+  try {
+    await chrome.storage.local.set({ edBudget: stored });
+  } catch {}
+  return { ok: true, budget: stored, openedTab };
+}
+
 async function runAmazonEnrichOrders(msg) {
   const raw = Array.isArray(msg.orderIds) ? msg.orderIds : [];
   const orderIds = Array.from(
@@ -1436,6 +1566,17 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     (async () => {
       try {
         sendResponse(await runEdProbe(msg));
+      } catch (e) {
+        sendResponse({ ok: false, error: String(e) });
+      }
+    })();
+    return true;
+  }
+
+  if (msg && msg.type === "probeBudget") {
+    (async () => {
+      try {
+        sendResponse(await runBudgetProbe(msg));
       } catch (e) {
         sendResponse({ ok: false, error: String(e) });
       }

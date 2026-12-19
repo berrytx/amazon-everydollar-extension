@@ -71,7 +71,13 @@ The popup is a single approve-first workflow (no test/probe buttons exposed):
    per transaction in `chrome.storage.local.txnItemChoices`. Approve/unapprove cards, then
    **Apply**. The popup and the expanded full-page tab stay in sync through
    `chrome.storage.local` (`autoStageResult`, `txnItemChoices`, `reviewDrafts` for
-   approve/name/budget edits, write status, theme, etc.).
+   approve/name/budget edits, write status, theme, etc.). Refunds (positive Amazon payment
+   rows) match the same way and carry a green **Refund** pill; when the original purchase is
+   known, the same budget category is pre-suggested (otherwise the user's Return/Refund
+   category). Each card has a **?** button ("Why this matched?") that explains the match,
+   item selection and budget suggestion on hover/focus. A title you edit by hand is kept
+   when you toggle/confirm items and after Apply the card shows the merchant/note that was
+   actually written to EveryDollar.
 3. **Apply (M2 write-back, approve-first)** — downloads a CSV backup of the EveryDollar
    transactions to Downloads **before any write**, writes each approved transaction one at
    a time (≥2.2s apart) in the background without stealing focus from the extension:
@@ -154,12 +160,17 @@ For a quick local install while developing:
   scan/write progress, results, audit, theme) via `chrome.storage.onChanged` plus focus
   refresh; open dropdowns and the focused field are preserved across sync re-renders.
 - Main button: **Find Amazon charges**.
-- Compact review cards: approve checkbox, date/amount, editable Name, Budget category picker,
-  multi-select item checklist only when the order has multiple items, and one-line note/order link.
+- When a scan brings the Amazon tab to the front (dismissing the popup), the popup is
+  re-opened automatically when the scan finishes (Chrome 127+ `action.openPopup()`; skipped
+  when the full-tab view is active or a popup is already open).
+- Compact review cards: approve checkbox, date/amount (refunds get a green **Refund** pill),
+  editable Name, Budget category picker, match-confidence %, a **?** "Why this matched?"
+  tooltip, multi-select item checklist only when the order has multiple items, and a
+  one-line note/order link.
 - **Apply N changes** button + live apply/revert status panel.
 - **Revert last batch** appears when there is an applied batch in the audit.
-- **Advanced** (collapsed): optional Amazon lookback cap, preview JSON, backup CSV, copy log,
-  pipeline log.
+- **Advanced** (collapsed): description prefix, EveryDollar lookback date, Amazon lookback
+  cap, match date windows, preview JSON, backup CSV, copy log, pipeline log.
 
 ### Storage keys (`chrome.storage.local`)
 - `amazonScans`, `amazonOrders`, `edProbe` — captured data

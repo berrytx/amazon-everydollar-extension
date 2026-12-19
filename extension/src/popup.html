@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
     <title>Amazon to EveryDollar</title>
-    <link rel="stylesheet" href="popup.css?v=8" />
+    <link rel="stylesheet" href="popup.css?v=10" />
   </head>
   <body>
     <header>
@@ -76,9 +76,28 @@
     <details id="advanced">
       <summary>Advanced</summary>
       <label class="adv-row">
+        Description prefix
+        <input id="descriptionPrefix" type="text" placeholder="Amazon - " />
+      </label>
+      <label class="adv-row">
+        Check EveryDollar transactions back to
+        <input id="edSince" type="date" />
+      </label>
+      <label class="adv-row">
         Load Amazon history back to
         <input id="amazonSince" type="date" />
       </label>
+      <label class="adv-row">
+        Match date window (days)
+        <input id="dateWindowDays" type="number" min="1" max="90" step="1" />
+      </label>
+      <label class="adv-row">
+        Hard date window (days)
+        <input id="hardDateWindowDays" type="number" min="1" max="180" step="1" />
+      </label>
+      <div class="hint">
+        Leave dates blank to use the current month. Settings are saved locally.
+      </div>
       <div class="row">
         <button id="downloadPreview" disabled>Preview JSON</button>
         <button id="downloadBackup">Download backup CSV</button>
@@ -88,6 +107,6 @@
     </details>
 
     <script src="matcher.js"></script>
-    <script src="popup.js?v=6"></script>
+    <script src="popup.js?v=11"></script>
   </body>
 </html>

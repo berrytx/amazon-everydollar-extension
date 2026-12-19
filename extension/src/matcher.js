@@ -22,6 +22,31 @@
   const DEFAULT_DATE_WINDOW_DAYS = 10;
   const HARD_DATE_WINDOW_DAYS = 30;
   const HIGH_CONFIDENCE = 0.85;
+  // Default EveryDollar merchant prefix (the user's naming convention). Can be
+  // overridden via the extension's saved settings.
+  const DEFAULT_DESCRIPTION_PREFIX = "Amazon - ";
+  // Bump when order-detail title parsing changes (shared by background.js and
+  // stage-pipeline.js so the two copies cannot drift).
+  const ORDER_TITLES_VERSION = 5;
+
+  function escapeRegex(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  // Matches an EveryDollar merchant already renamed with the description prefix
+  // (e.g. "Amazon - Shoes"), or the legacy dash/colon convention.
+  function isAlreadyNamedMerchant(merchant, descriptionPrefix) {
+    const mTrim = String(merchant || "").trim();
+    const prefix =
+      descriptionPrefix === undefined || descriptionPrefix === null
+        ? DEFAULT_DESCRIPTION_PREFIX
+        : String(descriptionPrefix);
+    if (prefix.trim()) {
+      const re = new RegExp("^" + escapeRegex(prefix) + "\\S", "i");
+      if (re.test(mTrim)) return true;
+    }
+    return /^amazon\s*[-–—:]\s*\S/i.test(mTrim);
+  }
 
   // ---------- normalization helpers ----------
 
@@ -136,8 +161,8 @@
         amountCents,
         allocations,
         isUnassigned: allocations.length === 0,
-        // "Amazon - <desc>" means the extension (or the user) already matched it.
-        alreadyNamed: /^amazon\s*[-–—:]\s*\S/i.test(mTrim),
+        // "<prefix><desc>" means the extension (or the user) already matched it.
+        alreadyNamed: isAlreadyNamedMerchant(mTrim, opts.descriptionPrefix),
         // Only plain "Amazon" rows are new/untitled targets; "Amazon Prime",
         // "Prime Video Channels", "Amazon - ..." are not.
         isPlainAmazon: /^amazon$/i.test(mTrim),
@@ -209,7 +234,7 @@
       const alreadyNamed =
         txn.alreadyNamed !== undefined
           ? txn.alreadyNamed
-          : /^amazon\s*[-–—:]\s*\S/i.test(merchantTrim);
+          : isAlreadyNamedMerchant(merchantTrim, opts.descriptionPrefix);
       const isPlainAmazon =
         txn.isPlainAmazon !== undefined ? txn.isPlainAmazon : /^amazon$/i.test(merchantTrim);
 
@@ -527,12 +552,14 @@
     [/\bumbrella\b/i, "Umbrella"],
 
     // Home / decor / bedding
+    [/\bpaper chains?\b/i, "Paper chain"],
+    [/\bgarland\b/i, "Garland"],
     [/\b(?:christmas|holiday) (?:decor|ornaments?|garland|wreath|lights?)\b/i, "Holiday decor"],
     [/\bstring lights?\b|\bfairy lights?\b/i, "String lights"],
     [/\bcandles?\b/i, "Candles"],
     [/\btowels?\b|\btowel set\b/i, "Towel"],
     [/\bblanket\b/i, "Blanket"],
-    [/\b(?:bed )?sheets?\b|\bpillow ?cases?\b|\bduvet cover\b/i, "Bed sheets"],
+    [/\bbed ?sheets?\b|\b(?:bedding|fitted|flat) sheets?\b|\bsheet sets?\b|\b(?:queen|king|full|twin|california king)(?: size)? sheets?\b|\bpillow ?cases?\b|\bduvet cover\b/i, "Bed sheets"],
     [/\bpillows?\b/i, "Pillow"],
     [/\bcurtains?\b|\bdrapes?\b/i, "Curtains"],
     [/\brug\b|\bdoormat\b|\bbath mat\b/i, "Rug"],
@@ -726,8 +753,8 @@
 
   // New untitled Amazon transactions that the pipeline should match/hunt for:
   // unassigned, merchant exactly "Amazon" (no "Amazon - ..." / "Amazon Prime" etc.).
-  function newAmazonTargets(bodyOrArray) {
-    return normalizeEdTransactions(bodyOrArray).filter(
+  function newAmazonTargets(bodyOrArray, opts) {
+    return normalizeEdTransactions(bodyOrArray, opts).filter(
       (t) => t.isUnassigned && t.isPlainAmazon && !t.alreadyNamed
     );
   }
@@ -868,13 +895,18 @@
     return out;
   }
 
-  // Description for selected item titles: "Amazon - Gift card + Blazer" for a
+  // Description for selected item titles: "<prefix>Gift card + Blazer" for a
   // multi-item selection; existing single-item behavior otherwise.
-  function proposedDescriptionForTitles(titles) {
+  function proposedDescriptionForTitles(titles, descriptionPrefix) {
     const arr = Array.isArray(titles) ? titles.filter(Boolean) : [];
     if (!arr.length) return null;
     const label = arr.length === 1 ? shortLabelForTitle(arr[0]) : combinedLabelForTitles(arr);
-    return label ? `Amazon - ${label}` : null;
+    if (!label) return null;
+    const prefix =
+      descriptionPrefix === undefined || descriptionPrefix === null
+        ? DEFAULT_DESCRIPTION_PREFIX
+        : String(descriptionPrefix);
+    return `${prefix}${label}`;
   }
 
   // Note first-line snippet: first 40 chars of the full title for a single
@@ -982,10 +1014,10 @@
     };
   }
 
-  function proposedDescriptionFor(p) {
+  function proposedDescriptionFor(p, descriptionPrefix) {
     const m = p && p.match;
     if (!m || m.kind !== "product") return null;
-    return proposedDescriptionForTitles(selectedTitlesFor(m));
+    return proposedDescriptionForTitles(selectedTitlesFor(m), descriptionPrefix);
   }
 
   function buildStagedOutput(m, meta) {
@@ -1002,7 +1034,8 @@
     const noItemTitle = [];
     for (const p of proposed) {
       const mt = p.match || {};
-      const desc = proposedDescriptionFor(p);
+      const descriptionPrefix = meta && meta.descriptionPrefix;
+      const desc = proposedDescriptionFor(p, descriptionPrefix);
       const note = noteFor(mt, m.orders);
       const entry = {
         action: "update_transaction",
@@ -1063,7 +1096,7 @@
       writesPerformed: 0,
       note:
         "Preview only — nothing was written to EveryDollar. 'staged' lists the exact transaction updates " +
-        "M2 would perform: merchant/description becomes 'Amazon - <short item title>'; note becomes the " +
+        "M2 would perform: merchant/description becomes '<prefix><short item title>'; note becomes the " +
         "first 40 characters of the item title on line 1, then the Amazon order link on line 2 (for " +
         "lookup); allocation is left unchanged (allocation comes with the M3 classifier). " +
         "'needsReview', 'unmatched' and 'noItemTitle' would be left untouched.",
@@ -1087,7 +1120,7 @@
           refreshedThisRun: !!(meta && meta.edRefreshed),
         },
         scannedFreshThisRun: !!(meta && meta.amazonRescanned && meta.edRefreshed),
-        dateWindowDays: 10,
+        dateWindowDays: (meta && meta.dateWindowDays) || 10,
       },
       targets: m.targets || null,
       counts: {
@@ -1118,6 +1151,8 @@
     DEFAULT_DATE_WINDOW_DAYS,
     HARD_DATE_WINDOW_DAYS,
     HIGH_CONFIDENCE,
+    DEFAULT_DESCRIPTION_PREFIX,
+    ORDER_TITLES_VERSION,
     parseAmazonDate,
     parseAmazonMoney,
     dayNumber,

@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+- Refund / return support: positive Amazon refund payment rows match positive EveryDollar
+  transactions (same naming as charges) with a green **Refund** pill; the original
+  purchase's budget category is suggested when known, otherwise the user's Return/Refund
+  category (and the original purchase is pointed at it too when still unassigned).
+  Partial refunds use the item subset-sum picker to pre-select the returned item(s).
+- **Why this matched?** tooltip: a **?** button in the top-right of each review card lists
+  the match, item-selection and budget-suggestion reasons on hover or keyboard focus.
+- The popup re-opens automatically when a scan finishes after the Amazon tab took focus
+  (Chrome 127+ `action.openPopup()`), unless the full-tab view is active or a popup is
+  already open.
+- Manual title edits are now preserved when items are toggled/confirmed and after Apply the
+  card shows the merchant/note that was actually written to EveryDollar (from the write
+  result / audit log) instead of the original suggestion.
+- Budget category dropdown pulls the logged-in user's real EveryDollar budget categories
+  live (current month, falling back to the latest existing month) and stays in sync across
+  popup and full-page views.
+- Moved hardcoded conventions into saved Advanced settings with sensible defaults:
+  description prefix (`Amazon - `), EveryDollar lookback date, Amazon history cap, and
+  match date windows. The order-parser title version is now a single shared constant.
+
 ## 0.2.0 — 2026-12-17
 
 - Renamed the extension to **Amazon to EveryDollar**.
